@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a1a">
+<title>ZEE · 月度五行气象</title>
+<style>
+:root{color-scheme:dark;--bg:#101817;--panel:#182321;--line:#34433d;--text:#e9eee8;--muted:#9eaaa0;--gold:#c9b58a;--wood:#83a88a;--fire:#c77d69;--earth:#c4a66d;--metal:#b9c4bd;--water:#789eb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30433b 0,#101817 58%);color:var(--text);font:15px/1.7 Inter,"Noto Sans SC",system-ui,sans-serif}.wrap{width:min(1000px,calc(100% - 32px));margin:auto;padding:30px 0 60px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:48px}.brand,.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--gold)}a{color:var(--muted);text-decoration:none;border-bottom:1px solid #64736a;font-size:12px}.hero{text-align:center;margin-bottom:34px}.hero h1{font-family:"Noto Serif SC",serif;font-weight:400;letter-spacing:.12em;font-size:clamp(32px,6vw,54px);margin:12px 0}.hero p{color:var(--muted);margin:0}.panel{background:#182321dc;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}select,button{font:inherit;color:var(--text);background:#101a18;border:1px solid #526158;border-radius:10px;padding:11px 13px;width:100%}button{background:#35463c;cursor:pointer}button:hover{border-color:var(--gold)}.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.pillar{background:#101a18;border:1px solid #34433d;border-radius:14px;padding:16px;text-align:center}.pillar small{display:block;color:var(--muted);font-size:12px}.pillar strong{font-family:"Noto Serif SC",serif;font-size:32px;letter-spacing:.12em;color:var(--gold)}.meta{color:var(--muted);font-size:13px;margin-top:12px}.bars{display:grid;gap:13px}.barrow{display:grid;grid-template-columns:44px 1fr 42px;gap:10px;align-items:center}.track{height:10px;background:#0c1412;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.wood{background:var(--wood)}.fire{background:var(--fire)}.earth{background:var(--earth)}.metal{background:var(--metal)}.water{background:var(--water)}.analysis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.insight{border:1px solid #34433d;border-radius:12px;padding:14px;background:#111c19}.insight b{display:block;color:var(--gold);font-weight:500;margin-bottom:5px}.insight p{margin:0;color:#c4cec5;font-size:13px}.section-title{font-size:16px;font-weight:500;margin:0 0 16px;letter-spacing:.08em}.note{color:#84938a;font-size:12px;line-height:1.8}.status{color:var(--gold);font-size:13px;min-height:1.5em}.footer{text-align:center;color:#718077;font-size:11px;margin-top:36px}@media(max-width:620px){.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:span 2}.pillars,.analysis{grid-template-columns:1fr}.wrap{padding-top:20px}.panel{padding:16px}}
+</style>
+</head>
+<body><main class="wrap">
+<nav class="top"><div class="brand">ZEE / SEASONAL INTELLIGENCE</div><a href="../model.html">返回 ZEE 主系统 ↗</a></nav>
+<header class="hero"><div class="eyebrow">MONTHLY FIVE ELEMENTS ALMANAC</div><h1>月度五行气象</h1><p>以节气定月令，以干支为骨架，观察五行随季节流转的力量变化。</p></header>
+<section class="panel"><div class="controls">
+<div><label for="year">年份</label><select id="year"></select></div>
+<div><label for="month">月份</label><select id="month"></select></div>
+<button id="generate">生成月度分析</button>
+</div><div class="status" id="status" aria-live="polite">正在载入干支历法引擎…</div></section>
+<section class="panel"><h2 class="section-title">本月历法坐标</h2><div class="pillars" id="pillars"><div class="pillar"><small>年柱</small><strong>—</strong></div><div class="pillar"><small>月柱</small><strong>—</strong></div></div><div class="meta" id="solar-meta"></div></section>
+<section class="panel"><h2 class="section-title">五行力量结构</h2><div class="bars" id="bars"></div><p class="note" id="strength-note"></p></section>
+<section class="panel"><h2 class="section-title">本月五行解读</h2><div class="analysis" id="analysis"></div></section>
+<section class="panel"><h2 class="section-title">方法与边界</h2><p class="note">本模块采用节气月而非农历初一或公历月初划分月令。干支历法用于描述传统历法中的时间结构；五行强弱是依据月令、月柱天干及地支藏干构建的规则化季节模型，不等同于个人八字命盘，也不构成投资、医疗或人生决策建议。节气交接附近需以精确交节时刻判断，页面使用历法库的节气算法。</p></section>
+<footer class="footer">ZEE · 月度五行气象 · 历法计算与规则解释分层</footer>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const stems=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const branches=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const elementOfStem={"甲":"木","乙":"木","丙":"火","丁":"火","戊":"土","己":"土","庚":"金","辛":"金","壬":"水","癸":"水"};
+const hidden={"子":["癸"],"丑":["己","癸","辛"],"寅":["甲","丙","戊"],"卯":["乙"],"辰":["戊","乙","癸"],"巳":["丙","戊","庚"],"午":["丁","己"],"未":["己","丁","乙"],"申":["庚","壬","戊"],"酉":["辛"],"戌":["戊","辛","丁"],"亥":["壬","甲"]};
+const colors={"木":"wood","火":"fire","土":"earth","金":"metal","水":"water"};
+const season={"寅":"春木渐旺","卯":"仲春木旺","辰":"季春土气渐显","巳":"初夏火升","午":"盛夏火旺","未":"季夏土旺","申":"初秋金起","酉":"仲秋金旺","戌":"季秋燥土","亥":"初冬水起","子":"仲冬水旺","丑":"季冬寒土"};
+let Solar;
+function init(){
+ const now=new Date(), y=now.getFullYear();
+ for(let n=y-5;n<=y+5;n++){const o=document.createElement("option");o.value=n;o.textContent=n+" 年";if(n===y)o.selected=true;$("year").append(o)}
+ for(let n=1;n<=12;n++){const o=document.createElement("option");o.value=n;o.textContent=n+" 月";if(n===now.getMonth()+1)o.selected=true;$("month").append(o)}
+}
+function addCard(title,body){const d=document.createElement("div");d.className="insight";const b=document.createElement("b");b.textContent=title;const p=document.createElement("p");p.textContent=body;d.append(b,p);return d}
+function render(){
+ if(!Solar){$("status").textContent="历法引擎尚未载入，请检查网络后刷新页面。";return}
+ const y=Number($("year").value),m=Number($("month").value);
+ const date=new Date(y,m-1,15,12,0,0);
+ const solar=Solar.fromDate(date), lunar=solar.getLunar();
+ const yearGZ=lunar.getYearInGanZhiExact(), monthGZ=lunar.getMonthInGanZhiExact();
+ const yearStem=yearGZ[0], monthStem=monthGZ[0], monthBranch=monthGZ[1];
+ const counts={"木":0,"火":0,"土":0,"金":0,"水":0};
+ counts[elementOfStem[monthStem]]+=2;
+ const hs=hidden[monthBranch]||[];
+ hs.forEach((s,i)=>counts[elementOfStem[s]]+=i===0?3:1);
+ const total=Object.values(counts).reduce((a,b)=>a+b,0);
+ const pct=Object.fromEntries(Object.entries(counts).map(([k,v])=>[k,Math.round(v/total*100)]));
+ const ranked=Object.entries(pct).sort((a,b)=>b[1]-a[1]);
+ $("pillars").replaceChildren();
+ [["年柱",yearGZ],["月柱",monthGZ]].forEach(([label,value])=>{const d=document.createElement("div");d.className="pillar";const s=document.createElement("small");s.textContent=label;const b=document.createElement("strong");b.textContent=value;d.append(s,b);$("pillars").append(d)});
+ const jieqi=lunar.getJieQi();
+ $("solar-meta").textContent=y+" 年 "+m+" 月 · 取月中日期 "+solar.toYmd()+" · "+(jieqi?"节气参考："+jieqi+" · ":"")+"月令："+monthBranch+" · "+(season[monthBranch]||"");
+ $("bars").replaceChildren();
+ ["木","火","土","金","水"].forEach(e=>{const row=document.createElement("div");row.className="barrow";const name=document.createElement("b");name.textContent=e;const track=document.createElement("div");track.className="track";const fill=document.createElement("div");fill.className="fill "+colors[e];fill.style.width=pct[e]+"%";track.append(fill);const val=document.createElement("span");val.textContent=pct[e]+"%";row.append(name,track,val);$("bars").append(row)});
+ $("strength-note").textContent="本规则模型中相对突出："+ranked[0][0]+"（"+ranked[0][1]+"%）；相对较弱："+ranked[4][0]+"（"+ranked[4][1]+"%）。比例仅为月柱与地支藏干的结构化权重，不是自然界或个人命局的客观测量。";
+ const descriptions={
+ "木":"木主生发、舒展与规划。观察春令生机是否得到承接，避免把扩张误当成唯一方向。",
+ "火":"火主温热、显化与活跃。火势偏显时，传统象征上宜关注节奏、表达与消耗之间的平衡。",
+ "土":"土主承载、转化与稳定。土气偏显时，可把重点放在整理、沉淀和维持结构。",
+ "金":"金主收敛、规则与裁剪。金气偏显时，适合审视边界、标准与取舍。",
+ "水":"水主润下、流动与蓄藏。水气偏显时，传统象征上强调观察、储备与顺势。"};
+ const relation={"木":"木生火，木克土","火":"火生土，火克金","土":"土生金，土克水","金":"金生水，金克木","水":"水生木，水克火"};
+ $("analysis").replaceChildren(
+ addCard("月令主气",monthBranch+"月 · "+(season[monthBranch]||"以节气为准")+"。月令是本月季节背景的核心，不应只看单一天干。"),
+ addCard("五行结构",ranked[0][0]+"相对突出，"+ranked[4][0]+"相对较弱。此排序来自简化权重模型，不能直接推断吉凶。"),
+ addCard("生克关系",relation[ranked[0][0]]+"。用于理解传统五行关系网络，不代表现实事件的因果预测。"),
+ addCard("本月观察",descriptions[ranked[0][0]]+" "+descriptions[ranked[4][0]])
+ );
+ $("status").textContent="已生成 "+y+" 年 "+m+" 月分析。以该月15日的节气月柱代表当月；若交节日落在月初或月末，需进一步按交节时刻拆分。";
+}
+init();
+try{const mod=await import("https://esm.sh/lunar-javascript@1.6.12");Solar=mod.Solar;$("status").textContent="历法引擎已载入。";render()}catch(e){$("status").textContent="历法引擎载入失败："+e.message+"。请检查网络连接。"}
+$("generate").addEventListener("click",render);
+$("year").addEventListener("change",render);$("month").addEventListener("change",render);
+</script>
+</body></html>
