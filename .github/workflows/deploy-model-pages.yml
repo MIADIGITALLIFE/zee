@@ -1,4 +1,4 @@
-name: Publish ZEE Evolution Lab, Legacy Studio, Admin and SIP Pages to GitHub Pages
+name: Publish ZEE Evolution Lab, Legacy Studio, Admin, SIP and Namecard Pages to GitHub Pages
 
 on:
   push:
@@ -11,6 +11,8 @@ on:
       - "tests/science-portal-smoke.mjs"
       - "sip-engine/**"
       - "tests/sip-smoke-test.mjs"
+      - "namecard/**"
+      - "logo.png"
       - ".github/workflows/deploy-model-pages.yml"
   workflow_dispatch:
 
@@ -38,7 +40,7 @@ jobs:
 
       - name: Prepare static pages for publishing
         run: |
-          mkdir -p dist/sip-engine dist/legacy dist/science
+          mkdir -p dist/sip-engine dist/legacy dist/science dist/namecard
           cp model.html dist/model.html
           cp model.html dist/index.html
           cp admin.html dist/admin.html
@@ -46,6 +48,8 @@ jobs:
           node tests/science-portal-smoke.mjs
           cp legacy/model-v4.1.html dist/legacy/model-v4.1.html
           cp sip-engine/index.html dist/sip-engine/index.html
+          cp namecard/index.html dist/namecard/index.html
+          cp logo.png dist/logo.png
           touch dist/.nojekyll
 
       - name: Enable and configure GitHub Pages
