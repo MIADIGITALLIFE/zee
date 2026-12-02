@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101a1a">
-<title>ZEE · 月度五行气象</title>
+<title>ZEE · 每日与月度五行气象</title>
 <style>
 :root{color-scheme:dark;--bg:#101817;--panel:#182321;--line:#34433d;--text:#e9eee8;--muted:#9eaaa0;--gold:#c9b58a;--wood:#83a88a;--fire:#c77d69;--earth:#c4a66d;--metal:#b9c4bd;--water:#789eb0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30433b 0,#101817 58%);color:var(--text);font:15px/1.7 Inter,"Noto Sans SC",system-ui,sans-serif}.wrap{width:min(1000px,calc(100% - 32px));margin:auto;padding:30px 0 60px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:48px}.brand,.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--gold)}a{color:var(--muted);text-decoration:none;border-bottom:1px solid #64736a;font-size:12px}.hero{text-align:center;margin-bottom:34px}.hero h1{font-family:"Noto Serif SC",serif;font-weight:400;letter-spacing:.12em;font-size:clamp(32px,6vw,54px);margin:12px 0}.hero p{color:var(--muted);margin:0}.panel{background:#182321dc;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}select,button{font:inherit;color:var(--text);background:#101a18;border:1px solid #526158;border-radius:10px;padding:11px 13px;width:100%}button{background:#35463c;cursor:pointer}button:hover{border-color:var(--gold)}.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.pillar{background:#101a18;border:1px solid #34433d;border-radius:14px;padding:16px;text-align:center}.pillar small{display:block;color:var(--muted);font-size:12px}.pillar strong{font-family:"Noto Serif SC",serif;font-size:32px;letter-spacing:.12em;color:var(--gold)}.meta{color:var(--muted);font-size:13px;margin-top:12px}.bars{display:grid;gap:13px}.barrow{display:grid;grid-template-columns:44px 1fr 42px;gap:10px;align-items:center}.track{height:10px;background:#0c1412;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.wood{background:var(--wood)}.fire{background:var(--fire)}.earth{background:var(--earth)}.metal{background:var(--metal)}.water{background:var(--water)}.analysis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.insight{border:1px solid #34433d;border-radius:12px;padding:14px;background:#111c19}.insight b{display:block;color:var(--gold);font-weight:500;margin-bottom:5px}.insight p{margin:0;color:#c4cec5;font-size:13px}.section-title{font-size:16px;font-weight:500;margin:0 0 16px;letter-spacing:.08em}.note{color:#84938a;font-size:12px;line-height:1.8}.status{color:var(--gold);font-size:13px;min-height:1.5em}.footer{text-align:center;color:#718077;font-size:11px;margin-top:36px}@media(max-width:620px){.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:span 2}.pillars,.analysis{grid-template-columns:1fr}.wrap{padding-top:20px}.panel{padding:16px}}
@@ -11,8 +11,18 @@
 </head>
 <body><main class="wrap">
 <nav class="top"><div class="brand">ZEE / SEASONAL INTELLIGENCE</div><a href="./model.html">返回 ZEE 主系统 ↗</a></nav>
-<header class="hero"><div class="eyebrow">MONTHLY FIVE ELEMENTS ALMANAC</div><h1>月度五行气象</h1><p>以节气定月令，以干支为骨架，观察五行随季节流转的力量变化。</p></header>
-<section class="panel"><div class="controls">
+<header class="hero"><div class="eyebrow">DAILY & MONTHLY FIVE ELEMENTS ALMANAC</div><h1>每日五行气象</h1><p>每日自动推演干支与五行气象，同时观察月令带来的季节背景。</p></header>
+<section class="panel">
+<h2 class="section-title">今日 / 指定日期 · 每日分析</h2>
+<div class="controls" style="grid-template-columns:1fr auto">
+<div><label for="daily-date">选择日期（默认今天）</label><input id="daily-date" type="date" style="font:inherit;color:var(--text);background:#101a18;border:1px solid #526158;border-radius:10px;padding:11px 13px;width:100%"></div>
+<button id="daily-generate">生成当日分析</button>
+</div><div class="status" id="daily-status" aria-live="polite">正在准备每日历法数据…</div>
+</section>
+<section class="panel"><h2 class="section-title">当日干支坐标</h2><div class="pillars" id="daily-pillars"></div><div class="meta" id="daily-meta"></div></section>
+<section class="panel"><h2 class="section-title">当日五行力量结构</h2><div class="bars" id="daily-bars"></div><p class="note" id="daily-strength-note"></p></section>
+<section class="panel"><h2 class="section-title">今日五行提示</h2><div class="analysis" id="daily-analysis"></div></section>
+<section class="panel"><h2 class="section-title">月度分析 · 选择年月</h2><div class="controls">
 <div><label for="year">年份</label><select id="year"></select></div>
 <div><label for="month">月份</label><select id="month"></select></div>
 <button id="generate">生成月度分析</button>
@@ -21,7 +31,7 @@
 <section class="panel"><h2 class="section-title">五行力量结构</h2><div class="bars" id="bars"></div><p class="note" id="strength-note"></p></section>
 <section class="panel"><h2 class="section-title">本月五行解读</h2><div class="analysis" id="analysis"></div></section>
 <section class="panel"><h2 class="section-title">方法与边界</h2><p class="note">本模块采用节气月而非农历初一或公历月初划分月令。干支历法用于描述传统历法中的时间结构；五行强弱是依据月令、月柱天干及地支藏干构建的规则化季节模型，不等同于个人八字命盘，也不构成投资、医疗或人生决策建议。节气交接附近需以精确交节时刻判断，页面使用历法库的节气算法。</p></section>
-<footer class="footer">ZEE · 月度五行气象 · 历法计算与规则解释分层</footer>
+<footer class="footer">ZEE · 每日与月度五行气象 · 历法计算与规则解释分层</footer>
 </main>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -38,7 +48,7 @@ function init(){
  for(let n=1;n<=12;n++){const o=document.createElement("option");o.value=n;o.textContent=n+" 月";if(n===now.getMonth()+1)o.selected=true;$("month").append(o)}
 }
 function addCard(title,body){const d=document.createElement("div");d.className="insight";const b=document.createElement("b");b.textContent=title;const p=document.createElement("p");p.textContent=body;d.append(b,p);return d}
-function render(){
+function renderMonthly(){
  if(!Solar){$("status").textContent="历法引擎尚未载入，请检查网络后刷新页面。";return}
  const y=Number($("year").value),m=Number($("month").value);
  const date=new Date(y,m-1,15,12,0,0);
@@ -74,9 +84,40 @@ function render(){
  );
  $("status").textContent="已生成 "+y+" 年 "+m+" 月分析。以该月15日的节气月柱代表当月；若交节日落在月初或月末，需进一步按交节时刻拆分。";
 }
+function localDateString(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return y+"-"+m+"-"+day}
+function pillarCard(label,value){const el=document.createElement("div");el.className="pillar";const small=document.createElement("small");small.textContent=label;const strong=document.createElement("strong");strong.textContent=value;el.append(small,strong);return el}
+function renderDaily(){
+ if(!Solar){$("daily-status").textContent="历法引擎尚未载入，请刷新页面。";return}
+ const value=$("daily-date").value;if(!value){$("daily-status").textContent="请选择日期。";return}
+ const [y,m,d]=value.split("-").map(Number), solar=Solar.fromDate(new Date(y,m-1,d,12,0,0)), lunar=solar.getLunar();
+ const yearGZ=lunar.getYearInGanZhiExact(),monthGZ=lunar.getMonthInGanZhiExact(),dayGZ=lunar.getDayInGanZhiExact();
+ const dayStem=dayGZ[0],dayBranch=dayGZ[1],monthBranch=monthGZ[1],counts={"木":0,"火":0,"土":0,"金":0,"水":0};
+ counts[elementOfStem[dayStem]]+=3;
+ (hidden[dayBranch]||[]).forEach((s,i)=>counts[elementOfStem[s]]+=i===0?2:1);
+ counts[elementOfStem[monthGZ[0]]]+=2;
+ (hidden[monthBranch]||[]).forEach((s,i)=>counts[elementOfStem[s]]+=i===0?2:0.5);
+ const total=Object.values(counts).reduce((a,b)=>a+b,0),pct=Object.fromEntries(Object.entries(counts).map(([k,v])=>[k,Math.round(v/total*100)])),ranked=Object.entries(pct).sort((a,b)=>b[1]-a[1]);
+ $("daily-pillars").replaceChildren(pillarCard("年柱",yearGZ),pillarCard("月柱",monthGZ),pillarCard("日柱",dayGZ));
+ const jieqi=lunar.getJieQi();
+ $("daily-meta").textContent=value+" · "+(jieqi?"节气："+jieqi+" · ":"")+"日干："+dayStem+"（"+elementOfStem[dayStem]+"）· 月令："+monthBranch+"（"+(season[monthBranch]||"")+")";
+ $("daily-bars").replaceChildren();
+ ["木","火","土","金","水"].forEach(e=>{const row=document.createElement("div");row.className="barrow";const name=document.createElement("b");name.textContent=e;const track=document.createElement("div");track.className="track";const fill=document.createElement("div");fill.className="fill "+colors[e];fill.style.width=pct[e]+"%";track.append(fill);const val=document.createElement("span");val.textContent=pct[e]+"%";row.append(name,track,val);$("daily-bars").append(row)});
+ $("daily-strength-note").textContent="今日相对突出："+ranked[0][0]+"（"+ranked[0][1]+"%）；相对较弱："+ranked[4][0]+"（"+ranked[4][1]+"%）。这是日柱与月令权重构成的传统规则化观察值，不是个人命盘结论。";
+ const hints={"木":"适合关注生长、规划、学习与启动；避免只求速度而忽略根基。","火":"适合表达、沟通与推动；注意节奏，避免过度消耗。","土":"适合整理、落实、维护秩序；把复杂事项拆成可执行步骤。","金":"适合梳理规则、校准标准与做取舍；避免过度僵化。","水":"适合观察、研究、储备与复盘；先收集信息，再决定行动。"};
+ const relations={"木":"木生火、木克土","火":"火生土、火克金","土":"土生金、土克水","金":"金生水、金克木","水":"水生木、水克火"};
+ $("daily-analysis").replaceChildren(
+ addCard("今日干支",dayGZ+"日。日柱作为当日干支坐标，月令提供季节背景。"),
+ addCard("五行观察",ranked[0][0]+"相对突出，"+ranked[4][0]+"相对较弱；比例仅表示模型内部权重。"),
+ addCard("传统生克",relations[ranked[0][0]]+"。这是传统关系描述，不代表现实事件因果。"),
+ addCard("今日行动提示",hints[ranked[0][0]]+" 可留意"+ranked[4][0]+"所代表的环节是否需要补足。")
+ );
+ $("daily-status").textContent="已生成 "+value+" 的每日五行分析；日期按所选本地日历日计算。";
+}
+$("daily-date").value=localDateString();
 init();
-try{const mod=await import("https://esm.sh/lunar-javascript@1.6.12");Solar=mod.Solar;$("status").textContent="历法引擎已载入。";render()}catch(e){$("status").textContent="历法引擎载入失败："+e.message+"。请检查网络连接。"}
-$("generate").addEventListener("click",render);
-$("year").addEventListener("change",render);$("month").addEventListener("change",render);
+try{const mod=await import("https://esm.sh/lunar-javascript@1.6.12");Solar=mod.Solar;$("status").textContent="历法引擎已载入。";renderDaily();renderMonthly()}catch(e){$("status").textContent="历法引擎载入失败："+e.message+"。请检查网络连接。";$("daily-status").textContent="历法引擎载入失败，请检查网络后刷新。"}
+$("generate").addEventListener("click",renderMonthly);
+$("year").addEventListener("change",renderMonthly);$("month").addEventListener("change",renderMonthly);
+$("daily-generate").addEventListener("click",renderDaily);$("daily-date").addEventListener("change",renderDaily);
 </script>
 </body></html>
