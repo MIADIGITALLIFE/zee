@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "model.html"
+      - "wuxing.html"
       - "legacy/**"
       - "admin.html"
       - "science/**"
@@ -43,6 +44,7 @@ jobs:
           mkdir -p dist/sip-engine dist/legacy dist/science dist/namecard
           cp model.html dist/model.html
           cp model.html dist/index.html
+          cp wuxing.html dist/wuxing.html
           cp admin.html dist/admin.html
           cp science/index.html dist/science/index.html
           node tests/science-portal-smoke.mjs
