@@ -17,13 +17,13 @@
 </style></head><body><main class="wrap"><section class="card">
 <header class="top"><img class="logo" src="../logo.png" alt="Aplus Achiever logo"><div><h1 class="name">Ken Ning</h1><div class="role">Founder &amp; CEO<br>Aplus Achiever Pte. Ltd.</div></div></header>
 <div class="details">
-<a class="detail" href="tel:+6568662098"><span class="ico">☎</span><span>+65 68662098</span></a>
+<a class="detail" href="tel:+6598816223"><span class="ico">☎</span><span>+65 98816223</span></a>
 <a class="detail" href="mailto:edu@aplusachiever.com"><span class="ico">✉</span><span>edu@aplusachiever.com</span></a>
 <a class="detail" href="https://www.aplusachiever.com" target="_blank" rel="noopener"><span class="ico">↗</span><span>www.aplusachiever.com</span></a>
 </div><div class="brand"><h2>Aplus Achiever Pte. Ltd.</h2><div class="tagline">The Choice Centre To Inspire Young Minds!</div><p class="cn">我们专注于中小学及初级学院各科补习（网课）</p></div>
 <div class="actions"><button class="primary" onclick="saveContact()">保存联系人</button><button class="secondary" onclick="shareCard()">分享名片</button><button class="secondary wide" onclick="window.print()">打印 / 保存为 PDF</button></div>
 </section><p class="foot">Aplus Achiever · Digital Namecard</p></main>
 <script>
-function saveContact(){const v=["BEGIN:VCARD","VERSION:3.0","N:Ning;Ken;;;","FN:Ken Ning","ORG:Aplus Achiever Pte. Ltd.","TITLE:Founder & CEO","TEL;TYPE=WORK,VOICE:+6568662098","EMAIL;TYPE=WORK:edu@aplusachiever.com","URL:https://www.aplusachiever.com","END:VCARD"].join("\r\n");const b=new Blob([v],{type:"text/vcard;charset=utf-8"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download="Ken-Ning-Aplus-Achiever.vcf";a.click();URL.revokeObjectURL(u)}
+function saveContact(){const v=["BEGIN:VCARD","VERSION:3.0","N:Ning;Ken;;;","FN:Ken Ning","ORG:Aplus Achiever Pte. Ltd.","TITLE:Founder & CEO","TEL;TYPE=WORK,VOICE:+6598816223","EMAIL;TYPE=WORK:edu@aplusachiever.com","URL:https://www.aplusachiever.com","END:VCARD"].join("\r\n");const b=new Blob([v],{type:"text/vcard;charset=utf-8"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download="Ken-Ning-Aplus-Achiever.vcf";a.click();URL.revokeObjectURL(u)}
 async function shareCard(){const d={title:"Ken Ning | Aplus Achiever",text:"Ken Ning · Founder & CEO · Aplus Achiever Pte. Ltd.",url:location.href};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);alert("名片链接已复制。")}catch(e){alert("请复制浏览器地址栏中的链接分享。")}}}
 </script></body></html>
