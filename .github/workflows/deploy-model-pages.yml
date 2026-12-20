@@ -13,6 +13,8 @@ on:
       - "sip-engine/**"
       - "tests/sip-smoke-test.mjs"
       - "namecard/**"
+      - "capital-intelligence.html"
+      - "docs/CAPITAL-INTELLIGENCE-V1.md"
       - "logo.png"
       - ".github/workflows/deploy-model-pages.yml"
   workflow_dispatch:
@@ -43,6 +45,7 @@ jobs:
         run: |
           mkdir -p dist/sip-engine dist/legacy dist/science dist/namecard
           cp model.html dist/model.html
+          cp capital-intelligence.html dist/capital-intelligence.html
           cp model.html dist/index.html
           cp wuxing.html dist/wuxing.html
           cp admin.html dist/admin.html
