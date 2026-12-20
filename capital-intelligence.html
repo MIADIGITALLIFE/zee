@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<title>ZEE · Capital Intelligence</title>
+<style>
+:root{--bg:#0b1118;--panel:#121d28;--panel2:#172432;--line:#263747;--text:#e8eef2;--muted:#8fa1af;--teal:#71c6b2;--gold:#d7b879;--red:#e58d86;--blue:#83aee0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#1c3440 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.6 Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--teal);text-decoration:none}.wrap{max-width:1240px;margin:auto;padding:28px 22px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:13px}.brand img{width:42px;height:42px;object-fit:contain;border-radius:12px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--teal);text-transform:uppercase}.brand h1{font-size:20px;letter-spacing:.06em;margin:2px 0 0}.stamp{font-size:12px;color:var(--muted);text-align:right}
+.hero{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#172936,#111b26 65%,#1a2832);margin-bottom:18px}.hero h2{font-size:clamp(25px,4vw,39px);line-height:1.2;font-weight:550;margin:0 0 10px}.hero p{max-width:760px;color:#b2c0c9;margin:0}.hero-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #36505d;color:#b8d7d0;border-radius:99px;padding:5px 10px;font-size:11px}
+.notice{border:1px solid #6a5735;background:#302819;color:#e5cf9f;border-radius:12px;padding:12px 15px;font-size:13px;margin:16px 0 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 12px}.section-head h3{margin:0;font-size:17px;font-weight:600}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.metric{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:23px;color:var(--text);font-weight:550;margin:4px 0}.sub{font-size:11px;color:var(--muted)}
+.sensor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sensor h4{margin:0 0 8px;font-size:15px}.sensor p{margin:0;color:var(--muted);font-size:12px}.sensor .state{display:inline-block;margin-top:13px;padding:3px 8px;border:1px solid var(--line);border-radius:99px;font-size:11px;color:var(--gold)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}.btn{background:#1b2b38;border:1px solid #39505e;color:var(--text);padding:8px 12px;border-radius:9px;cursor:pointer;font-size:12px}.btn:hover{border-color:var(--teal)}.btn.primary{background:#21483f;border-color:#376c5e}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500;font-size:11px;white-space:nowrap}td{color:#dbe4e9}td small{display:block;color:var(--muted);font-size:11px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.status{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.status.good{color:var(--teal);border-color:#38675c}.status.warn{color:var(--gold);border-color:#685636}.status.bad{color:var(--red);border-color:#704542}
+input,select,textarea{background:#0d1720;color:var(--text);border:1px solid #334858;border-radius:8px;padding:8px;font:inherit;font-size:12px;width:100%}textarea{min-height:65px;resize:vertical}.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field.wide{grid-column:span 2}
+.watch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.watch h4{margin:0 0 4px;font-size:14px}.watch p{color:var(--muted);font-size:12px;margin:0 0 10px}.tag{font-size:10px;color:var(--blue);border:1px solid #354e68;border-radius:5px;padding:2px 6px;margin-right:5px}
+.alloc{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#253441;margin:12px 0}.alloc span:nth-child(1){background:#65b6a2}.alloc span:nth-child(2){background:#6f9fc8}.alloc span:nth-child(3){background:#d4b477}.alloc span:nth-child(4){background:#a28cc7}.alloc span:nth-child(5){background:#bd8b78}.alloc span:nth-child(6){background:#71818e}
+.alloc-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.alloc-item{font-size:12px;color:var(--muted)}.alloc-item b{color:var(--text);font-weight:550;float:right}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.sensor-grid,.watch-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{padding:18px 13px 40px}header{align-items:flex-start}.stamp{max-width:130px}.hero{padding:21px}.grid,.sensor-grid,.watch-grid{grid-template-columns:1fr 1fr}.alloc-list{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr 1fr}.field.wide{grid-column:span 2}table{min-width:650px}}
+</style>
+</head>
+<body><main class="wrap">
+<header><div class="brand"><img src="logo.png" alt="ZEE"><div><div class="eyebrow">Digital Intelligence · Research System</div><h1>ZEE / CAPITAL INTELLIGENCE</h1></div></div><div class="stamp">研究框架 V1.0<br><span id="today"></span></div></header>
+<section class="hero"><div class="eyebrow">Macro × Industry × Capital × Enterprise</div><h2>看见周期变化，<br>而不是追逐价格波动。</h2><p>以中国经济结构转型为研究主线，持续观察房地产资产负债表、制造业利润周期、科技基础设施、资金流向与企业现金流。先验证事实，再形成判断。</p><div class="hero-foot"><span class="pill">宏观周期</span><span class="pill">产业景气</span><span class="pill">资本流向</span><span class="pill">企业质量</span><span class="pill">风险对冲</span></div></section>
+<div class="notice">数据状态说明：当前版本是研究工作台，不含自动行情或实时财务数据。所有传感器初始为“待录入”；请填写数据来源、统计日期与观察值后再形成判断。页面保存仅写入当前浏览器。</div>
+<div class="section-head"><h3>01 / 周期总览</h3><small>手动研究状态 · 非实时行情</small></div>
+<section class="grid">
+<div class="card metric">房地产资产负债表<strong id="m1">待评估</strong><div class="sub">房价 / 成交 / 居民中长期贷款</div></div>
+<div class="card metric">制造业利润周期<strong id="m2">待评估</strong><div class="sub">PPI / 工业利润 / 库存 / 利用率</div></div>
+<div class="card metric">科技产业景气<strong id="m3">待评估</strong><div class="sub">订单 / 合同负债 / 交付 / 毛利率</div></div>
+<div class="card metric">资本市场流动性<strong id="m4">待评估</strong><div class="sub">利率 / ETF / 融资 / 长期资金</div></div>
+</section>
+<div class="section-head"><h3>02 / 六组宏观传感器</h3><small>录入后自动保存至本机</small></div>
+<section class="sensor-grid">
+<div class="card sensor"><h4>房地产与居民资产负债表</h4><p>70城房价、二手房成交、居民中长期贷款、土地出让收入、房企债务重组。</p><span class="state" id="s0">待录入</span></div>
+<div class="card sensor"><h4>制造业利润与库存周期</h4><p>PPI、工业企业利润、产能利用率、产成品库存、企业资本开支。</p><span class="state" id="s1">待录入</span></div>
+<div class="card sensor"><h4>AI与半导体产业链</h4><p>云厂商资本开支、设备订单、合同负债、存货周转、毛利率与现金流。</p><span class="state" id="s2">待录入</span></div>
+<div class="card sensor"><h4>电力与能源基础设施</h4><p>电网投资计划、特高压核准、设备招标、交付周期、应收账款。</p><span class="state" id="s3">待录入</span></div>
+<div class="card sensor"><h4>货币、财政与信用</h4><p>政策利率、10年国债、社融、政府债发行、财政支出与信用脉冲。</p><span class="state" id="s4">待录入</span></div>
+<div class="card sensor"><h4>居民消费与就业</h4><p>居民收入、就业、服务消费、社零、消费信心与预防性储蓄。</p><span class="state" id="s5">待录入</span></div>
+</section>
+<div class="section-head"><h3>03 / 研究记录</h3><div class="toolbar"><button class="btn" id="export">导出 JSON</button><button class="btn" id="importBtn">导入 JSON</button><input id="file" type="file" accept="application/json" hidden></div></div>
+<section class="card">
+<div class="form-grid">
+<div class="field"><label>传感器</label><select id="sensor"><option value="0">房地产</option><option value="1">制造业利润</option><option value="2">AI与半导体</option><option value="3">电力能源</option><option value="4">货币财政</option><option value="5">消费就业</option></select></div>
+<div class="field"><label>观察状态</label><select id="state"><option value="观察中">观察中</option><option value="改善">改善</option><option value="恶化">恶化</option><option value="确认拐点">确认拐点</option><option value="数据不足">数据不足</option></select></div>
+<div class="field"><label>数据日期</label><input id="date" type="date"></div>
+<div class="field"><label>数据来源</label><input id="source" placeholder="统计局 / 央行 / 公司公告…"></div>
+<div class="field wide"><label>指标与观察值</label><input id="indicator" placeholder="例如：工业企业利润累计同比、存货周转天数"></div>
+<div class="field wide"><label>研究判断与风险</label><textarea id="note" placeholder="区分已确认事实、分析推断和待验证假设。"></textarea></div>
+</div><div class="toolbar" style="margin-top:12px"><button class="btn primary" id="save">保存研究记录</button><button class="btn" id="clear">清空表单</button></div>
+</section>
+<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>日期</th><th>传感器</th><th>状态</th><th>指标 / 观察值</th><th>来源</th><th>研究判断</th><th></th></tr></thead><tbody id="records"><tr><td colspan="7" style="color:#8fa1af">尚无研究记录。录入第一条数据后将在此显示。</td></tr></tbody></table></div>
+<div class="section-head"><h3>04 / 核心观察池</h3><small>研究对象，不构成买入评级</small></div>
+<section class="watch-grid">
+<div class="card watch"><h4>半导体设备与制造</h4><p>北方华创 · 中微公司 · 中芯国际</p><span class="tag">国产替代</span><span class="tag">资本开支</span><span class="tag">设备订单</span></div>
+<div class="card watch"><h4>国产算力与AI芯片</h4><p>海光信息 · 寒武纪</p><span class="tag">订单兑现</span><span class="tag">估值敏感</span><span class="tag">地缘风险</span></div>
+<div class="card watch"><h4>光通信与数据中心</h4><p>中际旭创 · 新易盛</p><span class="tag">全球AI CapEx</span><span class="tag">存货周转</span></div>
+<div class="card watch"><h4>电网与能源设备</h4><p>国电南瑞 · 中国西电 · 东方电气</p><span class="tag">电网投资</span><span class="tag">项目交付</span></div>
+<div class="card watch"><h4>自动化与机器人</h4><p>汇川技术 · 绿的谐波</p><span class="tag">渗透率</span><span class="tag">规模化盈利</span></div>
+<div class="card watch"><h4>稳定现金流资产</h4><p>中国移动 · 长江电力 · 中国神华</p><span class="tag">自由现金流</span><span class="tag">分红可持续性</span></div>
+</section>
+<div class="section-head"><h3>05 / 战略配置观察模型</h3><small>仅作研究基准，可按风险承受能力调整</small></div>
+<section class="card">
+<div class="alloc"><span style="width:30%"></span><span style="width:20%"></span><span style="width:20%"></span><span style="width:10%"></span><span style="width:10%"></span><span style="width:10%"></span></div>
+<div class="alloc-list"><div class="alloc-item">AI / 芯片 / 算力 <b>30%</b></div><div class="alloc-item">电力 / 制造 <b>20%</b></div><div class="alloc-item">高股息现金流 <b>20%</b></div><div class="alloc-item">医疗 / 消费 <b>10%</b></div><div class="alloc-item">产能出清 <b>10%</b></div><div class="alloc-item">现金储备 <b>10%</b></div></div>
+<p class="sub" style="margin:14px 0 0">该模型不是个性化投资建议。仓位调整需同时考虑估值、盈利预期、流动性、相关性、最大回撤和投资期限；不得仅凭单一指标自动交易。</p>
+</section>
+<div class="section-head"><h3>06 / 研究纪律</h3></div>
+<section class="grid">
+<div class="card"><div class="metric">事实层</div><strong>可追溯</strong><div class="sub">每条数据记录来源、发布日期、统计口径与单位。</div></div>
+<div class="card"><div class="metric">推断层</div><strong>可证伪</strong><div class="sub">明确写出假设、验证条件、反向证据与置信度。</div></div>
+<div class="card"><div class="metric">决策层</div><strong>不自动交易</strong><div class="sub">系统输出观察、维持、复核或风险提示，不直接下单。</div></div>
+<div class="card"><div class="metric">风险层</div><strong>先看回撤</strong><div class="sub">监控集中度、估值偏离、流动性和尾部风险。</div></div>
+</section>
+<footer>ZEE Capital Intelligence · V1.0 · 静态研究工作台<br>当前版本不连接行情、券商或外部数据源；本地记录保存在此浏览器。投资研究仅供参考，不构成投资建议。</footer>
+</main>
+<script>
+const names=['房地产','制造业利润','AI与半导体','电力能源','货币财政','消费就业'];
+const key='zee-capital-intelligence-v1';
+let records=[];try{records=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){records=[]}
+const $=id=>document.getElementById(id);
+$('today').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});
+$('date').value=new Date().toISOString().slice(0,10);
+function persist(){localStorage.setItem(key,JSON.stringify(records));render()}
+function render(){
+ $('records').innerHTML=records.length?records.slice().reverse().map((r,i)=>'<tr><td>'+esc(r.date)+'</td><td>'+esc(names[r.sensor]||'')+'</td><td><span class="status '+(r.state==='改善'||r.state==='确认拐点'?'good':r.state==='恶化'?'bad':'warn')+'">'+esc(r.state)+'</span></td><td>'+esc(r.indicator)+'</td><td>'+esc(r.source)+'</td><td>'+esc(r.note)+'</td><td><button class="btn" data-del="'+(records.length-1-i)+'">删除</button></td></tr>').join(''):'<tr><td colspan="7" style="color:#8fa1af">尚无研究记录。录入第一条数据后将在此显示。</td></tr>';
+ const latest=Array.from({length:6},(_,n)=>records.slice().reverse().find(r=>Number(r.sensor)===n));
+ latest.forEach((r,i)=>{const el=$('s'+i);el.textContent=r?r.state+' · '+r.date:'待录入';el.style.color=r&&r.state==='恶化'?'var(--red)':r&&['改善','确认拐点'].includes(r.state)?'var(--teal)':'var(--gold)'});
+ ['m1','m2','m3','m4'].forEach((id,i)=>{const map=[[0],[1],[2,3],[4,5]][i];const found=map.map(n=>latest[n]).filter(Boolean);$(id).textContent=found.length?found.map(x=>x.state).join(' / '):'待评估'});
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('save').onclick=()=>{const r={sensor:$('sensor').value,state:$('state').value,date:$('date').value,source:$('source').value.trim(),indicator:$('indicator').value.trim(),note:$('note').value.trim()};if(!r.date||!r.indicator||!r.source){alert('请至少填写数据日期、指标/观察值和数据来源。');return}records.push(r);persist();$('clear').click()};
+$('clear').onclick=()=>{['source','indicator','note'].forEach(id=>$(id).value='');$('state').value='观察中'};
+$('records').onclick=e=>{const b=e.target.closest('[data-del]');if(b&&confirm('删除这条研究记录？')){records.splice(Number(b.dataset.del),1);persist()}};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({schema:'zee-capital-v1',exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zee-capital-research.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const incoming=Array.isArray(data)?data:data.records;if(!Array.isArray(incoming))throw Error('格式不正确');if(confirm('导入 '+incoming.length+' 条记录？将与当前记录合并。')){records=records.concat(incoming.filter(x=>x&&Number(x.sensor)>=0&&Number(x.sensor)<=5));persist()}}catch(err){alert('导入失败：'+err.message)}e.target.value=''};
+render();
+</script></body></html>
