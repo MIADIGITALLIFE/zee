@@ -5,6 +5,7 @@ This repository contains the ZHI agent conversation brain integration, the SIP m
 ## Online pages
 - **Digital Life Evolution Lab**: https://miadigitallife.github.io/zee/
 - **Evolution Lab dashboard**: https://miadigitallife.github.io/zee/model.html
+- **Capital Intelligence research workbench**: https://miadigitallife.github.io/zee/capital-intelligence.html
 - **Admin conversation console**: https://miadigitallife.github.io/zee/admin.html
 - **SIP multi-system evolution engine**: https://miadigitallife.github.io/zee/sip-engine/
 - **Archived v4.1 persona studio**: https://miadigitallife.github.io/zee/legacy/model-v4.1.html
