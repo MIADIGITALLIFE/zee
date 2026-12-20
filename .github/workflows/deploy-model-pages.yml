@@ -56,6 +56,11 @@ jobs:
           cp namecard/index.html dist/namecard/index.html
           cp logo.png dist/logo.png
           touch dist/.nojekyll
+          test -s dist/capital-intelligence.html
+          grep -q '<title>ZEE · Capital Intelligence</title>' dist/capital-intelligence.html
+          test -s dist/logo.png
+          test -s dist/index.html
+          echo "Static publish artifact checks passed."
 
       - name: Enable and configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -70,3 +75,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify published Capital Intelligence page
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          URL="${PAGE_URL%/}/capital-intelligence.html"
+          echo "Checking ${URL}"
+          for attempt in {1..12}; do
+            HTTP_CODE="$(curl -L -sS -o /tmp/capital-intelligence.html -w "%{http_code}" "$URL" || true)"
+            if [ "$HTTP_CODE" = "200" ] && grep -q 'Capital Intelligence' /tmp/capital-intelligence.html; then
+              echo "Published page verified: HTTP 200"
+              exit 0
+            fi
+            echo "Attempt ${attempt}/12: HTTP ${HTTP_CODE}; waiting for Pages propagation..."
+            sleep 5
+          done
+          echo "::error::Capital Intelligence page did not return HTTP 200 with the expected title."
+          exit 1
